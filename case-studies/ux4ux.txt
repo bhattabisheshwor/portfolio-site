@@ -1,7 +1,3 @@
-# UX4UX case study. Lines starting with # are notes and are not shown on the site.
-# Anything in [square brackets] is highlighted on the page until you replace it with the real detail.
-# Full guide: case-studies/_TEMPLATE.txt
-
 Title: UX4UX
 Summary: A web tool that helps medical researchers plan and run usability tests.
 Tags: UX Research, User-Centered Design, Usability Testing, Website Design, Illustration
