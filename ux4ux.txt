@@ -1,0 +1,60 @@
+# UX4UX case study. Lines starting with # are notes and are not shown on the site.
+# Anything in [square brackets] is highlighted on the page until you replace it with the real detail.
+# Full guide: case-studies/_TEMPLATE.txt
+
+Title: UX4UX
+Summary: A web tool that helps medical researchers plan and run usability tests.
+Tags: UX Research, User-Centered Design, Usability Testing, Website Design, Illustration
+
+Role: UX Researcher, UI Designer
+Client: Bauhaus-Universität Weimar (Master's project)
+Industry: Healthcare research
+Year: 2024 - 2025
+Deliverables: UX research, usability testing, web design
+
+== Context
+UX4UX is a web tool that helps medical researchers understand and run usability testing for their studies. We built it as a team of three in the HCI Master's program at Bauhaus-Universität Weimar.
+
+Users: Medical researchers, both UX experts and beginners.
+
+I conducted interviews, analysed feedback, built the paper prototype and designed the lo-fi and hi-fi prototypes.
+
+== Problem
+Usability affects how well medical research tools work. However, many medical researchers have never learned UX methods or usability testing. As a result, their tests are often inconsistent or skipped, and some studies fail because of poor usability.
+
+== Hypothesis
+I believed that a short, guided questionnaire that recommends what to test would help researchers plan usability studies with confidence. Our interviews also showed that people want simple, step-by-step flows with help when they get stuck.
+
+== How I tested it 
+We interviewed 8 participants and grouped over 100 insights in an affinity diagram. The message was clear: keep it simple, make navigation obvious, and offer help.
+
+[image: ux4ux01 | Affinity diagram from the first interviews]
+
+After that, I built a paper prototype with several layout options and tested it with 8 individuals. Most preferred a vertical questionnaire. However, the separate download buttons for attributes, questionnaires and both confused almost everyone, so we merged them into one "Download everything" button.
+
+[image: ux4ux02 | Paper prototype next to the lo-fi wireframe]
+
+We skipped the lo-fi test, as the feedback was too vague from few demo sessions. Instead, I designed the hi-fi prototype and we tested it remotely with 7 medical researchers, our real target group.
+
+== Solution
+Researchers answer a few questions about their product and study. The tool then recommends the usability attributes to test, and they can download everything as a PDF. A glossary, FAQ and help button support them along the way.
+
+Since the site is mostly forms and text, I added subtle Bauhaus inspired illustrations and colours, a nod to where the project began. I also built a small design system and designed the error and edge-case screens.
+
+[image: ux4ux03 | Landing page]
+[image: ux4ux04 | Bauhaus-inspired illustration]
+[image: ux4ux05 | Questionnaire]
+[image: ux4ux06 | Recommended attributes]
+[image: ux4ux07 | Error state and sample PDF report]
+
+== Outcome
+6 of 7 researchers liked the design, and 6 of 7 preferred the tool over Google or AI tools. They found it clear and time-saving.
+
+# No real quote exists in the documents. Add one only if a participant or supervisor actually said it.
+# > [A short quote from a participant or supervisor.]
+# > — [Name, role]
+
+The test mostly supported my hypothesis. However, 5 of 7 wanted clearer explanations, and 4 were unsure the questions fit their research. I updated the prototype with an FAQ, contact page and clearer error screens. Inline definitions and an "I don't know" option are next.
+
+== Reflection
+I came in strong in UI design but new to user research. This project taught me to plan studies, run interviews and stay patient with non-technical users. Next time, I would recruit real target users earlier, since student feedback was less relevant.
