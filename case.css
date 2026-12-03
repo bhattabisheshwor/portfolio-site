@@ -19,16 +19,13 @@
 .img-missing{border-radius:var(--r-lg)}
 @media (prefers-reduced-motion:reduce){.full-shot .frame>img{transform:none!important}}
 
-/* GIF (or any image) shown on a solid colour panel.
-   Usage: <div class="frame on-color" style="--frame-bg:#7A1F2B"><img data-src="images/projects/notar-trenck/notar-trenck02" alt="..."></div>
-   The GIF keeps its own size, centred on the colour; change --frame-bg to any hex code. */
+
 .full-shot .frame.on-color{background:var(--frame-bg,#6B1D2A);display:grid;place-items:center;aspect-ratio:16/9;padding:clamp(24px,5vw,80px)}
 .full-shot .frame.on-color>img{width:auto;height:auto;max-width:100%;max-height:100%;object-fit:contain}
 .full-shot .frame.on-color .img-missing{background:transparent;color:rgba(255,255,255,.7);aspect-ratio:auto}
 .full-shot .frame.on-color .img-missing b{color:#FFFFFF}
 
-/* ===== Case studies written in case-studies/<id>.txt ===== */
-/* old HTML text stays hidden for the split second while the .txt loads */
+
 .cs-loading main>section.cs,.cs-loading main>.full-gallery{visibility:hidden}
 
 /* snapshot card: any number of facts (Role, Client, Industry, Year, Deliverables …) */
