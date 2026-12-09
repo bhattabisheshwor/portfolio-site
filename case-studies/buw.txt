@@ -36,8 +36,6 @@ With so many problems, we first tried to solve everything. But we only fell in a
 
 We sketched ideas with Crazy 8s, then built wireflows and an interactive prototype. Finally, we tested it with students from different faculties and refined the design based on their feedback.
 
-[image: buw03 | Low-fidelity wireframe and wireflow]
-
 == Solution
 The app focuses on five features, each one answering a key pain point:
 - Course registration with clear, step-by-step guidance
