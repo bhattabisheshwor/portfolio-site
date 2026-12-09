@@ -1,15 +1,4 @@
-/* Case study pages.
-   1) TEXT: if case-studies/<id>.txt exists (e.g. case-studies/saalebrands.txt), the case study is built
-      from that file: title, snapshot card, sections, images and captions. Edit the .txt, not the HTML.
-      If the .txt is missing, the page stays exactly as it is in the HTML.
-   2) IMAGES: <img data-src="images/projects/ux4ux/ux4ux01"> without a file ending: this script tries
-      .jpg .JPG .png .PNG .webp .jpeg .gif .svg and uses the first that exists.
-   3) COVER: images/projects/<id>/cover.* is picked up automatically.
-   4) DRAFT: put "Status: draft" at the top of the .txt (above the first == section) and the page shows
-      only the images that are already uploaded. All text and [brackets] stay hidden; missing images are
-      skipped. Filled-in Title, Summary, Tags and snapshot lines still show. Delete the line (or write
-      "Status: ready") when the case study is finished.
-   Note: the .txt is read with fetch(), so preview with Live Server (not by double-clicking the .html). */
+
 (function(){
   "use strict";
   var id=document.body.getAttribute("data-project");

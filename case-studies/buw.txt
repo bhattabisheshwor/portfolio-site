@@ -3,44 +3,65 @@
 # Full guide: case-studies/_TEMPLATE.txt
 
 Title: BUW App
-Summary: Bauhaus University app visualization.
-Tags: Mobile App, UI/UX Case Study, University App, Student Guide
+Summary: A concept app that brings student life at Bauhaus-Universität Weimar into one place.
+Tags: Mobile App, UX Research, UI Design, University App, Student Guide
 
-Role: UI/UX designer
-Client: [Bauhaus-Universität Weimar / university project]
+Role: UI/UX Designer
+Client: Bauhaus-Universität Weimar (university project)
 Industry: Education
 Year: 2024
-Deliverables: [e.g. logo, colour palette, typography, website]
-Status: draft
+Deliverables: User research, system mapping, wireframes, interactive prototype, UI design
+
 == Context
-The BUW App is a concept app for students at Bauhaus University. It brings schedules, campus orientation and student guidance into one place.
+The BUW App is a concept app for current and future students at Bauhaus-Universität Weimar. It brings course registration, program comparison, events, help and campus navigation into one place.
+
+We designed it as a team over 8 weeks, following the double diamond process. As someone with experience in user research, analysis and design, I lead the team and worked on research, wireframes and the full UI design.
 
 == Problem
-[What was broken, missing or confusing, first from the user's side, then the business side.]
+For students from Bauhaus-Universität Weimar, key information is hard to find. It is hidden behind many clicks, and spread across Instagram, Telegram and different websites, and not always in English. Course registration from University portal always feels confusing. Students emails to the respective office often get late replies. On top of this, if you manage to register for the course, finding classrooms is extremely hard as the university buildings are scattered throughout the city of Weimar.
+
+For the university, this means more questions for limited support staff, and departments that share information in different ways.
 
 == Hypothesis
-I believed that [design decision] would [result] because [insight].
+I believed that one app with clear guidance, a shared event calendar, instant help and campus navigation would make student life less confusing, because our interviews showed that the problem was scattered information, not a lack of it.
 
 == How I tested it
-[The directions you explored, what you showed to whom (client, team, users), what you learned, and what you changed because of it.]
+We started with 15 exploratory interviews and mapped the ecosystem and stakeholders. We also spoke with StuKo, Study Guides and other student groups, and found they often deal with the same issues.
 
-[image: buw01 | [Caption: e.g. sketches and early directions]]
+[image: buw01 | Interview insights grouped by question]
+
+With so many problems, we first tried to solve everything. But we only fell in a loop, as most of the problems were interlinked with each other. We then decided to use the iceberg model to find root causes, and MoSCoW to focus on the main pain points. Other teams pursuing the same courses voted on the problems that we need to focus on, and then the follow-up interviews with new students confirmed them.
+
+[image: buw02 | Iceberg model: from visible issues to root causes]
+
+We sketched ideas with Crazy 8s, then built wireflows and an interactive prototype. Finally, we tested it with students from different faculties and refined the design based on their feedback.
+
+[image: buw03 | Low-fidelity wireframe and wireflow]
 
 == Solution
-[The final idea, how it answers the problem, and the key decisions behind it.]
+The app focuses on five features, each one answering a key pain point:
+- Course registration with clear, step-by-step guidance
+- Program comparison for future students
+- An event calendar that gathers events from all channels
+- A FAQ chatroom with a chatbot and real Study Guides
+- Digital campus navigation to find any classroom
 
-[image: buw02 | [Caption]]
-[image: buw03 | [Caption]]
-[image: buw04 | [Caption]]
-[image: buw05 | [Caption]]
+The UI pairs a deep crimson with navy and blue, set in Inter, to feel clean and easy to read.
+
+[image: buw04 | UI design]
+[image: buw05 | Event calendar]
+[image: buw06 | FAQ chatroom]
+[image: buw07 | Campus navigation in use]
 
 == Outcome
-[What happened after launch: where it is used, numbers if you have them, feedback.]
+Students found the interface clean and easy to read. They liked that the homepage shows the most important things first, and that events from many channels are now in one place.
 
-> [A short quote from the client or team.]
-> — [Name, role]
+> I hope this app comes to life. This is exactly what I needed when I was in my first semester.
+> — Student representative, Study Guides BUW
 
-[Did this support your hypothesis, or how did you adjust it?]
+The feedback supported our hypothesis. However, it also showed gaps. First-time users were unsure what the icons meant, so we planned a short 3-step onboarding guide. Users also couldn't leave the chatroom easily, and the course registration icon was in the wrong place, so we fixed the flow and moved it to the main tab.
+
+[image: buw09 | Are of improvement]
 
 == Reflection
-[What you learned, and what you would do differently next time.]
+This project taught me that one well-defined solution beats a thousand incomplete ideas. Next time, I would split the UI work more evenly across the team, and test with actual app.
