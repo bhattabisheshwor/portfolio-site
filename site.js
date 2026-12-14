@@ -14,15 +14,15 @@
 
 /* ---------- data ---------- */
 const PROJECTS = [
-  {"id": "ux4ux", "name": "UX4UX", "cats": ["ui", "ux"], "sub": "Globally recognized ed-tech platform", "mock": "browser", "head": "Learn UX<br>the real way.", "color": "sky", "services": ["Website Design", "UX Research", "User-Centered Design", "User Study", "Illustration"], "platform": "Web", "type": "Ed-tech", "featured": true, "caseLine": "A learning platform for UX designers, shaped by user studies with learners and turned into a website with its own illustration style.", "case": true, "cover": "images/projects/ux4ux/cover.jpg", "tags": ["UI design", "UX research"]},
-  {"id": "buw", "name": "BUW App", "cats": ["ui", "ux"], "sub": "Bauhaus University app visualization", "mock": "phone", "color": "mint", "services": ["Mobile App", "UI/UX Case Study", "University App", "Student Guide"], "platform": "iOS & Android", "featured": true, "type": "Education", "caseLine": "A concept app that guides students through university life, from schedules to campus orientation, in one place.", "case": true, "cover": "images/projects/buw/cover.jpg", "tags": ["UI design", "UX research"]},
-  {"id": "mst", "name": "mySecondTeacher", "cats": ["ui"], "sub": "Globally recognized ed-tech platform", "mock": "tv", "color": "sky", "services": ["Web App", "Website Design", "Responsive Design", "TV App Design", "Illustration"], "platform": "Web, TV", "type": "Ed-tech", "cover": "images/projects/mst/cover.jpg", "tags": ["UI design"]},
-  {"id": "mero", "name": "meromomma", "cats": ["ui"], "sub": "All-purpose e-commerce for baby and mother", "mock": "phone", "color": "pink", "services": ["Website", "Mobile App", "Responsive Design", "UX Audit", "E-commerce"], "platform": "Web, Mobile", "type": "E-commerce", "cover": "images/projects/mero/cover.jpg", "tags": ["UI design"]},
-  {"id": "midc", "name": "MIDC", "cats": ["ui"], "sub": "Reconstructing the website of construction", "mock": "browser", "head": "Built to<br>last.", "color": "peach", "services": ["Website Design", "Mobile App", "Microinteraction", "Responsive Design", "Website Redesign"], "platform": "Web, Mobile", "type": "Construction", "cover": "images/projects/midc/cover.jpg", "tags": ["UI design"]},
-  {"id": "xuno", "name": "XUNO", "cats": ["ui"], "sub": "UI design", "mock": "browser", "head": "XUNO", "color": "violet", "services": ["UI Design"], "platform": "Digital", "type": "Digital product", "cover": "images/projects/xuno/cover.jpg", "tags": ["UI design"]},
-  {"id": "iisiichaa", "name": "IISIICHAA", "cats": ["brand", "ui"], "sub": "Brand and UI design for a community-driven company", "mock": "mark", "mono": "II", "color": "pink", "services": ["Brand Identity", "Voice & Tone", "UI Design"], "platform": "Brand, Digital", "type": "Community", "cover": "images/projects/iisiichaa/cover.jpg", "tags": ["Branding", "UI design"]},
-  {"id": "sentry", "name": "Sentry Cyber", "cats": ["brand"], "sub": "A fresh logo and identity for a cyber security company", "mock": "logo", "color": "sky", "services": ["Logo Design", "Brand Identity"], "platform": "Brand", "type": "Cyber security", "cover": "images/projects/sentry/cover.jpg", "tags": ["Branding"]},
-  {"id": "little-panda", "name": "Little Panda Studio", "cats": ["brand"], "sub": "Brand identity", "mock": "mark", "mono": "LP", "color": "mint", "services": ["Brand Identity", "Logo Design"], "platform": "Brand", "type": "Studio", "cover": "images/projects/little-panda/cover.jpg", "tags": ["Branding"]}
+  {"id": "ux4ux", "brand": "#1F4A3A", "name": "UX4UX", "cats": ["ui", "ux"], "sub": "Globally recognized ed-tech platform", "mock": "browser", "head": "Learn UX<br>the real way.", "color": "sky", "services": ["Website Design", "UX Research", "User-Centered Design", "User Study", "Illustration"], "platform": "Web", "type": "Ed-tech", "featured": true, "caseLine": "A learning platform for UX designers, shaped by user studies with learners and turned into a website with its own illustration style.", "case": true, "cover": "images/projects/ux4ux/cover.jpg", "tags": ["UI design", "UX research"]},
+  {"id": "buw", "brand": "#A3213D", "name": "BUW App", "cats": ["ui", "ux"], "sub": "Bauhaus University app visualization", "mock": "phone", "color": "mint", "services": ["Mobile App", "UI/UX Case Study", "University App", "Student Guide"], "platform": "iOS & Android", "featured": true, "type": "Education", "caseLine": "A concept app that guides students through university life, from schedules to campus orientation, in one place.", "case": true, "cover": "images/projects/buw/cover.jpg", "tags": ["UI design", "UX research"]},
+  {"id": "mst", "brand": "#7E55C9", "name": "mySecondTeacher", "cats": ["ui"], "sub": "Globally recognized ed-tech platform", "mock": "tv", "color": "sky", "services": ["Web App", "Website Design", "Responsive Design", "TV App Design", "Illustration"], "platform": "Web, TV", "type": "Ed-tech", "cover": "images/projects/mst/cover.jpg", "tags": ["UI design"]},
+  {"id": "mero", "brand": "#6B6BD6", "name": "meromomma", "cats": ["ui"], "sub": "All-purpose e-commerce for baby and mother", "mock": "phone", "color": "pink", "services": ["Website", "Mobile App", "Responsive Design", "UX Audit", "E-commerce"], "platform": "Web, Mobile", "type": "E-commerce", "cover": "images/projects/mero/cover.jpg", "tags": ["UI design"]},
+  {"id": "midc", "brand": "#0A3DB5", "name": "MIDC", "cats": ["ui"], "sub": "Reconstructing the website of construction", "mock": "browser", "head": "Built to<br>last.", "color": "peach", "services": ["Website Design", "Mobile App", "Microinteraction", "Responsive Design", "Website Redesign"], "platform": "Web, Mobile", "type": "Construction", "cover": "images/projects/midc/cover.jpg", "tags": ["UI design"]},
+  {"id": "xuno", "brand": "#0C5A3E", "name": "XUNO", "cats": ["ui"], "sub": "UI design", "mock": "browser", "head": "XUNO", "color": "violet", "services": ["UI Design"], "platform": "Digital", "type": "Digital product", "cover": "images/projects/xuno/cover.jpg", "tags": ["UI design"]},
+  {"id": "iisiichaa", "brand": "#5A2ED1", "name": "IISIICHAA", "cats": ["brand", "ui"], "sub": "Brand and UI design for a community-driven company", "mock": "mark", "mono": "II", "color": "pink", "services": ["Brand Identity", "Voice & Tone", "UI Design"], "platform": "Brand, Digital", "type": "Community", "cover": "images/projects/iisiichaa/cover.jpg", "tags": ["Branding", "UI design"]},
+  {"id": "sentry", "brand": "#9ED13F", "name": "Sentry Cyber", "cats": ["brand"], "sub": "A fresh logo and identity for a cyber security company", "mock": "logo", "color": "sky", "services": ["Logo Design", "Brand Identity"], "platform": "Brand", "type": "Cyber security", "cover": "images/projects/sentry/cover.jpg", "tags": ["Branding"]},
+  {"id": "little-panda", "brand": "#1DA9E3", "name": "Little Panda Studio", "cats": ["brand"], "sub": "Brand identity", "mock": "mark", "mono": "LP", "color": "mint", "services": ["Brand Identity", "Logo Design"], "platform": "Brand", "type": "Studio", "cover": "images/projects/little-panda/cover.jpg", "tags": ["Branding"]}
 ];
 const CATS = {
   ui:{label:"UI design", anchor:"ui-design", line:"Websites, web apps, mobile and TV apps designed around real users."},
@@ -32,7 +32,7 @@ const CATS = {
 };
 const ART = [
   ["photo","sky","Eagle of Metal","Split",1.25,"images/art/plane.JPG"],
-  ["photo","pink","Into the flzing box","Split",.8,"images/art/aboard.JPG"],
+  ["photo","pink","Into the flying box","Split",.8,"images/art/aboard.JPG"],
   ["photo","mint","Bamberg Altstadt","Bamberg",.75,"images/art/bamberg.JPG"],
   ["photo","butter","Beauty of Rothenburg","Rothenburg",1,"images/art/rothenburg.JPG"],
   ["photo","violet","Sunset love","Split",1.3,"images/art/sunset.JPG"],
@@ -77,6 +77,8 @@ const $ = (s,r=document)=>r.querySelector(s), $$ = (s,r=document)=>[...r.querySe
 const page = document.body.dataset.page || "home";
 const arrow = (c="↗")=>`<span class="arr"><span>${c}</span><span>${c}</span></span>`;
 const tintVars = c=>`--tint:var(--t-${c});--strong:var(--t-${c}-s)`;
+/* projects use the main colour of their logo ("brand"), softened for backgrounds; falls back to the colour name */
+const projVars = p=>p.brand?`--brand:${p.brand};--tint:color-mix(in srgb,${p.brand} 20%,var(--bg));--strong:color-mix(in srgb,${p.brand} 85%,var(--ink))`:projVars(p);
 
 function art(p){
   if(p.cover) return `<div class="art"><img src="${p.cover}" alt="${p.name} cover" loading="lazy"></div>`;
@@ -112,14 +114,14 @@ function art(p){
 }
 
 function card(p,{w="",d=0}={}){
-  return `<a class="card ${w} rv rv-img" href="${p.id}.html" aria-label="${p.name}: view project" data-id="${p.id}" data-cursor style="${tintVars(p.color)};--d:${d}s">
+  return `<a class="card ${w} rv rv-img" href="${p.id}.html" aria-label="${p.name}: view project" data-id="${p.id}" data-cursor style="${projVars(p)};--d:${d}s">
     <div class="cover">${art(p)}<div class="tagbar">${p.tags.map(t=>`<span>${t}</span>`).join("")}</div><span class="open" aria-hidden="true">↗</span></div>
     <div class="meta"><div><h3>${p.name}</h3><p>${p.sub}</p></div><span class="yr">${p.type}</span></div>
   </a>`;
 }
 
 function caseRow(p){
-  return `<article class="case rv" style="${tintVars(p.color)}">
+  return `<article class="case rv" style="${projVars(p)}">
     <a class="cover rv-img" data-cursor href="${p.id}.html" aria-label="${p.name} case study">${art(p)}</a>
     <div class="case-body">
       <span class="kind">${p.type} · ${p.platform}</span>
@@ -225,7 +227,7 @@ R.home = ()=>{
   if(sl){
     const one=SLIDES.map(s=>{const p=PROJECTS.find(x=>x.id===s.project)||PROJECTS[0];
       const inner=s.src?`<img src="${s.src}" alt="${p.name}" loading="lazy">`:art({...p,cover:""});
-      return `<a class="slide" href="${p.id}.html" style="${tintVars(p.color)};--ar:${s.ar||"16/10"}" data-cursor><div class="cover">${inner}</div><span class="slide-tag">${p.name}</span></a>`}).join("");
+      return `<a class="slide" href="${p.id}.html" style="${projVars(p)};--ar:${s.ar||"16/10"}" data-cursor><div class="cover">${inner}</div><span class="slide-tag">${p.name}</span></a>`}).join("");
     sl.innerHTML = one + one.replace(/<a class="slide"/g,'<a class="slide" aria-hidden="true" tabindex="-1"');
        const band=sl.closest(".slider-band"); let target=1, rate=1, raf=0;
    const step=()=>{const a=sl.getAnimations()[0]; rate+=(target-rate)*.08; if(a) a.playbackRate=rate;
@@ -357,11 +359,12 @@ function fillShots(p){
 }
 R.project = ()=>{
   const p=PROJECTS.find(x=>x.id===document.body.dataset.project); if(!p) return;
-  document.body.style.cssText+=";"+tintVars(p.color);
+  document.body.style.cssText+=";"+projVars(p);
+  const ph=$(".pj-hero"); if(ph&&p.brand) ph.classList.add("has-brand");
   const cv=$("#cover"); if(cv) cv.innerHTML=art(p);
   fillShots(p);
   const i=PROJECTS.indexOf(p), nx=PROJECTS[(i+1)%PROJECTS.length], pv=PROJECTS[(i-1+PROJECTS.length)%PROJECTS.length];
-  const pn=(q,dir)=>`<a class="pn pn-${dir} rv" href="${q.id}.html" style="${tintVars(q.color)}" data-cursor>
+  const pn=(q,dir)=>`<a class="pn pn-${dir} rv" href="${q.id}.html" style="${projVars(q)}" data-cursor>
       <div class="thumb">${art(q)}</div>
       <div class="pn-txt"><small>${dir==="prev"?"Previous project":"Next project"}</small><h3>${q.name}</h3><p>${q.cats.map(k=>CATS[k].label).join(" · ")}</p></div></a>`;
   $("#next").outerHTML = `<div class="sec-head" style="margin-bottom:24px"><div class="rv"><span class="eyebrow">Keep exploring</span><h2>More projects</h2></div><a class="link-arrow rv" href="work.html">All work <span>→</span></a></div>
@@ -379,9 +382,9 @@ function openProject(id){
   const p=PROJECTS.find(x=>x.id===id); if(!p||!dlg) return;
   drBody.innerHTML=`
     <div class="dr-top"><span class="eyebrow">${CATS[p.cats[0]].label} · ${p.type}</span><button class="x" type="button" aria-label="Close" data-x>×</button></div>
-    <div class="cover" style="${tintVars(p.color)}">${art(p)}</div>
+    <div class="cover" style="${projVars(p)}">${art(p)}</div>
     <div><h3 id="drTitle">${p.name}</h3><p class="sub" style="margin-top:8px">${p.caseLine||p.sub}</p></div>
-    <div class="scope" style="${tintVars(p.color)}">${p.services.map(s=>`<span>${s}</span>`).join("")}</div>
+    <div class="scope" style="${projVars(p)}">${p.services.map(s=>`<span>${s}</span>`).join("")}</div>
     <div class="dr-list"><div><span>Category</span><span>${CATS[p.cats[0]].label}</span></div><div><span>Platform</span><span>${p.platform}</span></div><div><span>Industry</span><span>${p.type}</span></div></div>
     <p class="note">Full case study with process, research and final screens goes here.</p>
     ${p.link?`<a class="btn mag" href="${p.link}" target="_blank" rel="noopener" style="justify-self:start">Visit live site ${arrow()}</a>`:""}`;

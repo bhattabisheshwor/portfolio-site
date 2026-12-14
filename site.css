@@ -813,6 +813,8 @@ img.portrait{display:block;width:100%;object-fit:cover}
 /* boxes get a soft tint instead of an outline so they still read as separate */
 .case,.svc,.trio>div,.form,.facts-strip,.process span,.tools span,.linkcard:not(:first-child){background:var(--bg-alt)}
 .pj-hero .facts-strip{background:var(--surface)}
+/* project colours come from the logo's main colour (projVars in site.js) */
+.pj-hero.has-brand::after{opacity:.22}
 .status,.f4,.nav-in{box-shadow:var(--shadow)}
 .linkcard.off{background:var(--bg-alt)}
 .case:hover{box-shadow:none}
