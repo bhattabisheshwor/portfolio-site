@@ -1,0 +1,73 @@
+/* ===== Home hero: headline, Everest and two strings of prayer flags =====
+   Loaded after site.css and nav.css. Everything is scoped to .hero-flags. */
+.hero.hero-flags{
+  --hf-bg:#F6F5F1; --hf-mountain:#ECEAE7; --hf-rope:#F6F5F1;
+  position:relative;overflow:hidden;overflow:clip;isolation:isolate;
+  min-height:max(640px,100svh);max-height:1100px;
+  padding:0!important;background:var(--hf-bg);
+  display:flex;flex-direction:column;align-items:center}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .hero.hero-flags{--hf-bg:var(--bg);--hf-mountain:#1C1D2C;--hf-rope:#0D0E1A}}
+:root[data-theme="dark"] .hero.hero-flags{--hf-bg:var(--bg);--hf-mountain:#1C1D2C;--hf-rope:#0D0E1A}
+
+/* text: same sizes as the live hero */
+.hf-title{position:relative;z-index:3;text-align:center;margin-top:clamp(130px,18vh,190px);padding-inline:clamp(16px,4vw,80px)}
+.hero.hero-flags h1{font-size:clamp(40px,5.6vw,76px);font-weight:800;letter-spacing:-.04em;line-height:.95;margin:0;animation:hfUp 1s var(--ease) both}
+.hero.hero-flags h1 .ls{display:block}
+.hero-flags .lead{margin:16px auto 0;max-width:44ch;font-size:clamp(16px,1.3vw,18px)}
+.hero-flags .hero-cta{justify-content:center;margin-top:24px}
+@keyframes hfUp{from{opacity:0;transform:translateY(24px)}}
+
+/* illustration band along the bottom */
+.hf-art{position:absolute;left:0;right:0;bottom:0;height:clamp(230px,min(42vh,24vw),620px);z-index:1}
+.hf-mtn{position:absolute;left:0;bottom:0;height:118%;width:auto;aspect-ratio:609/537;max-width:46%;max-height:none;overflow:visible}
+.hf-mtn path{fill:var(--hf-mountain)}
+.hf-ropes{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.hf-rope-front{fill:none;stroke:url(#hfRopeGrad);stroke-width:2.5;opacity:.6}
+.hf-rope-back{fill:none;stroke:url(#hfRopeGradB);stroke-width:2;opacity:.06}
+.hf-rope-ink{stop-color:var(--ink)}
+.hf-rope-start{stop-color:var(--hf-rope)}
+.hf-rope-mid{stop-color:#9a958c}
+.hf-rope-end{stop-color:#1d1e30}
+
+/* flags (built by hero-flags.js) */
+.hf-flags{position:absolute;inset:0;perspective:1000px}
+.hf-flags-back{opacity:.13;pointer-events:none;animation:hfDrift 9s ease-in-out infinite alternate}
+@keyframes hfDrift{to{transform:translate(-6px,3px)}}
+.hf-flag{position:absolute;display:block;padding:0;border:0;background:none;transform-origin:50% 0;-webkit-tap-highlight-color:transparent}
+.hf-flags:not(.hf-flags-back) .hf-flag{opacity:.62;transition:opacity .3s}
+.hf-flag.hf-story{cursor:pointer}
+.hf-flag.hf-story:hover,.hf-flag.hf-story:focus-visible,.hf-flag.open{opacity:.95}
+.hf-flag:focus-visible{outline:2px solid var(--accent);outline-offset:6px;border-radius:6px}
+.hf-swing,.hf-flip{position:absolute;inset:0;transform-style:preserve-3d;transform-origin:50% 3%}
+.hf-flag{transform-style:preserve-3d}
+.hf-flip{transition:transform .75s var(--ease)}
+.hf-flag.open .hf-flip{transform:rotateX(178deg)}
+.hf-face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.hf-face svg{display:block;width:100%;height:100%;overflow:visible}
+.hf-back-face{transform:rotateX(180deg)}
+.hf-back-face path{filter:brightness(.78)}
+
+/* story card for the open flag */
+.hf-card{position:absolute;z-index:5;width:min(340px,86vw);background:var(--surface);color:var(--ink);border-radius:20px;padding:18px 20px;box-shadow:0 24px 50px -20px rgba(20,21,43,.35);
+  opacity:0;transform:translateY(8px);transition:opacity .3s ease,transform .45s var(--ease)}
+.hf-card[hidden]{display:block!important;visibility:hidden;pointer-events:none}
+.hf-card.show{opacity:1;transform:none;visibility:visible}
+.hf-card h2{font-family:var(--f-display);font-size:22px;line-height:1.15;letter-spacing:-.015em;display:flex;align-items:center;gap:8px;margin:0 32px 6px 0}
+.hf-dot{width:10px;height:10px;border-radius:50%;flex:none}
+.hf-t{color:var(--muted);font-size:15px;line-height:1.55;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.hf-go{display:inline-flex;gap:6px;margin-top:10px;font-weight:600;font-size:14px;color:var(--accent)}
+.hf-go[hidden]{display:none}
+.hf-go:hover{gap:10px}
+.hf-x{position:absolute;top:10px;right:10px;width:32px;height:32px;border-radius:50%;font-size:20px;color:var(--muted)}
+.hf-x:hover{background:var(--accent-soft)}
+
+@media (max-width:700px){
+  .hero.hero-flags{min-height:680px}
+  .hf-title{margin-top:120px}
+  .hf-art{height:clamp(200px,34vh,280px)}
+  .hf-mtn{max-width:78%;height:108%}
+}
+@media (prefers-reduced-motion:reduce){.hf-flags-back{animation:none}}
+
+/* site-wide fix: the empty toast pill peeked out at the bottom of the screen */
+.toast:empty{visibility:hidden}
