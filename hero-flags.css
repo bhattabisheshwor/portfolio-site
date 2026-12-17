@@ -71,3 +71,12 @@
 
 /* site-wide fix: the empty toast pill peeked out at the bottom of the screen */
 .toast:empty{visibility:hidden}
+
+/* big monitors: the text grows with the screen and sits closer to the illustration */
+@media (min-width:1600px){
+  .hf-title{margin-top:clamp(190px,20vh,320px)}
+  .hero.hero-flags h1{font-size:clamp(76px,4.6vw,128px)}
+  .hero-flags .lead{font-size:clamp(18px,1.05vw,26px);max-width:46ch;margin-top:clamp(16px,1.2vw,28px)}
+  .hero-flags .hero-cta{margin-top:clamp(24px,1.8vw,44px)}
+  .hero-flags .hero-cta .btn{font-size:clamp(15px,.85vw,19px);padding:clamp(12px,.75vw,17px) clamp(20px,1.2vw,30px)}
+}

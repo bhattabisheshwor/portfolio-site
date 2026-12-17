@@ -71,6 +71,26 @@
   window.addEventListener("pageshow",function(e){ if(e.persisted) setMenu(false); });
   document.addEventListener("keydown",function(e){ if(e.key==="Escape"&&root.classList.contains("menu-open")) setMenu(false); });
 
+  // scroll progress pill in the middle of the top bar: page name + how far down you are
+  var pageNames={home:"Home",work:"Work",art:"Art & Photo",about:"About",contact:"Contact"};
+  var rawPage=document.body.getAttribute("data-page")||"home";
+  var h1=document.querySelector("main h1");
+  var label=pageNames[rawPage]||(h1?h1.textContent.trim():"")||document.title.split("·")[0].trim();
+  var prog=document.createElement("div");
+  prog.className="tb-prog"; prog.setAttribute("aria-hidden","true");
+  prog.innerHTML='<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle class="pg" cx="12" cy="12" r="9"/></svg>'+
+    '<span class="pl">'+label.replace(/[<>&]/g,"")+'</span><span class="pn">0%</span>';
+  bar.appendChild(prog);
+  var pRing=prog.querySelector(".pg"), pNum=prog.querySelector(".pn"), lastPct=-1;
+  function onProgress(){
+    var d=document.documentElement, max=d.scrollHeight-d.clientHeight;
+    var pct=max>0?Math.round(Math.min(1,Math.max(0,window.scrollY/max))*100):0;
+    prog.classList.toggle("show",window.scrollY>80);
+    if(pct===lastPct) return; lastPct=pct;
+    pNum.textContent=pct+"%"; pRing.style.strokeDashoffset=(56.55*(1-pct/100)).toFixed(2);
+  }
+  window.addEventListener("scroll",onProgress,{passive:true}); window.addEventListener("resize",onProgress); onProgress();
+
   // logo dims once the hero has scrolled away; back-to-top appears further down
   var hero=document.querySelector(".hero, .pj-hero, .page-head");
   function onScroll(){
