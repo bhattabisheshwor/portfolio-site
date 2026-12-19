@@ -72,11 +72,15 @@
 /* site-wide fix: the empty toast pill peeked out at the bottom of the screen */
 .toast:empty{visibility:hidden}
 
-/* big monitors: the text grows with the screen and sits closer to the illustration */
+/* big monitors (1600px and wider): the text scales with the screen's width AND height,
+   and sits centred in the free space between the top bar and the flags, so it never
+   collides with them on wide-but-short screens and never floats too high on tall ones */
 @media (min-width:1600px){
-  .hf-title{margin-top:clamp(190px,20vh,320px)}
-  .hero.hero-flags h1{font-size:clamp(76px,4.6vw,128px)}
-  .hero-flags .lead{font-size:clamp(18px,1.05vw,26px);max-width:46ch;margin-top:clamp(16px,1.2vw,28px)}
-  .hero-flags .hero-cta{margin-top:clamp(24px,1.8vw,44px)}
-  .hero-flags .hero-cta .btn{font-size:clamp(15px,.85vw,19px);padding:clamp(12px,.75vw,17px) clamp(20px,1.2vw,30px)}
+  .hero.hero-flags{--hf-art-h:clamp(230px,min(42vh,24vw),620px);justify-content:center;padding:100px 0 calc(var(--hf-art-h) * .72)!important}
+  .hf-art{height:var(--hf-art-h)}
+  .hf-title{margin-top:0}
+  .hero.hero-flags h1{font-size:clamp(76px,min(4.6vw,8.2vh),168px)}
+  .hero-flags .lead{font-size:clamp(18px,min(1.05vw,1.9vh),34px);max-width:46ch;margin-top:clamp(16px,min(1.2vw,2vh),28px)}
+  .hero-flags .hero-cta{margin-top:clamp(24px,min(1.8vw,3vh),44px)}
+  .hero-flags .hero-cta .btn{font-size:clamp(15px,min(.85vw,1.5vh),24px);padding:clamp(12px,min(.75vw,1.3vh),22px) clamp(20px,min(1.2vw,2.1vh),38px)}
 }

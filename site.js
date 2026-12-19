@@ -69,7 +69,7 @@ const QUOTES = [
   ["He has branded our company to give it a fresh new look and I have been hearing very good response about the logo from our clients too.","Anurag Adhikari","Co-Founder, Sentry Cyber · Australia","mint"],
   ["I recommend Bisheshwor for any UI/UX or Product design position. During our collaboration at Innovate Tech, I was consistently amazed by his talent and enthusiasm.","Sandeep Shrestha","Founder, Spacechimp · Nepal","butter"]
 ];
-const EMAIL = "hallo@bisheshwor.de";
+const EMAIL = "bhattabisheshwor@gmail.com";
 const SOCIALS = [["Dribbble","https://dribbble.com/Bisheshwor"],["LinkedIn","https://www.linkedin.com/in/bisheshwor-bhatta-4a58bb138/"],["Medium","https://medium.com/@bisheshwor"]];
 
 /* ---------- helpers ---------- */
@@ -293,21 +293,8 @@ R.about = ()=>{
 R.contact = ()=>{
   $("#email").textContent = EMAIL;
   $("#socialList").innerHTML = SOCIALS.map(([n,u])=>`<a href="${u}" target="_blank" rel="noopener">${n} ↗</a>`).join("");
-  const form=$("#form"), out=$("#formDone");
-  form.addEventListener("submit",e=>{
-    e.preventDefault();
-    let ok=true;
-    $$("[required]",form).forEach(el=>{const err=el.parentElement.querySelector(".err");const bad=!el.value.trim()||(el.type==="email"&&!/^\S+@\S+\.\S+$/.test(el.value));err.hidden=!bad;if(bad){ok=false;}});
-    if(!ok){const first=$$("[required]",form).find(el=>!el.parentElement.querySelector(".err").hidden);first&&first.focus();return;}
-    const d=new FormData(form);
-    const subject=`Project enquiry: ${d.get("type")||"General"}`;
-    const body=`Hi Bisheshwor,\n\n${d.get("message")}\n\nName: ${d.get("name")}\nEmail: ${d.get("from")}\nProject type: ${d.get("type")||"Not sure yet"}`;
-    $("#mailLink").href=`mailto:${EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-    $("#draft").textContent=body;
-    form.hidden=true; out.hidden=false; $("#doneTitle").focus();
-  });
-  $("#editBtn").addEventListener("click",()=>{out.hidden=true;form.hidden=false;});
-  $("#copyDraft").addEventListener("click",()=>copyText($("#draft").textContent,$("#draft"),"Message copied"));
+  /* the chat on this page lives in contact-chat.js */
+  window.SITE_EMAIL=EMAIL;
 };
 
 
@@ -444,8 +431,9 @@ if(arrived){root.classList.add("entering");setTimeout(()=>root.classList.remove(
 addEventListener("pageshow",e=>{if(e.persisted)root.classList.remove("leaving","entering")});
 document.addEventListener("click",e=>{
   const a=e.target.closest("a[href]"); if(!a||e.defaultPrevented||e.metaKey||e.ctrlKey||e.shiftKey||a.target==="_blank") return;
-  const h=a.getAttribute("href"); if(!/^[a-z0-9-]+\.html$/.test(h)) return;
-  if(h===location.pathname.split("/").pop()&&!location.hash) {e.preventDefault();scrollTo({top:0,behavior:"smooth"});return;}
+  const h=a.getAttribute("href"); if(!/^(\/|\/?[a-z0-9-]+(\.html)?)$/.test(h)) return;
+  const here=location.pathname.replace(/\/index(\.html)?$/,"/").replace(/\.html$/,""), there=h.replace(/^(?!\/)/,"/").replace(/\/index(\.html)?$/,"/").replace(/\.html$/,"");
+  if((there===here||h===location.pathname.split("/").pop())&&!location.hash) {e.preventDefault();scrollTo({top:0,behavior:"smooth"});return;}
   e.preventDefault(); try{sessionStorage.setItem("pt","1")}catch(_){}
   root.classList.add("leaving"); setTimeout(()=>{location.href=h},420);
 });
@@ -484,5 +472,20 @@ addEventListener("pointermove",e=>{mx=e.clientX;my=e.clientY;cur.style.opacity=1
 document.addEventListener("pointerleave",()=>cur.style.opacity=0);
 document.addEventListener("pointerover",e=>{cur.classList.toggle("big",!!e.target.closest("[data-cursor]"))});
 (function loop(){cx+=(mx-cx)*.2;cy+=(my-cy)*.2;cur.style.transform=`translate(${cx}px,${cy}px)`;requestAnimationFrame(loop)})();
+})();
+/* ---------- clean addresses: bisheshwor.de/work instead of /work.html ----------
+   The files keep their .html names (so opening them from your computer still works);
+   on the live site the links and the address bar drop ".html" and "index". GitHub Pages serves both. */
+(function(){
+  if(!/^https?:$/.test(location.protocol)||/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) return;
+  const tidy=h=>{const m=/^(?:\.\/)?([a-z0-9-]+)\.html(#.*)?$/.exec(h||""); return m?(m[1]==="index"?"/":"/"+m[1])+(m[2]||""):null;};
+  const p=location.pathname, clean=p.replace(/\/index\.html$/,"/").replace(/\.html$/,"");
+  if(clean!==p) history.replaceState(history.state,"",clean+location.search+location.hash);
+  const fix=root=>{(root.querySelectorAll?root:document).querySelectorAll("a[href]").forEach(a=>{const t=tidy(a.getAttribute("href"));if(t)a.setAttribute("href",t);});};
+  fix(document);
+  new MutationObserver(ms=>ms.forEach(m=>{
+    if(m.type==="attributes"){const t=tidy(m.target.getAttribute("href"));if(t)m.target.setAttribute("href",t);return;}
+    m.addedNodes.forEach(n=>{if(n.nodeType!==1)return;if(n.matches&&n.matches("a[href]")){const t=tidy(n.getAttribute("href"));if(t)n.setAttribute("href",t);}fix(n);});
+  })).observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:["href"]});
 })();
 (function(){document.documentElement.classList.remove("entering");var n=document.getElementById("nav");if(n&&n.parentNode)n.parentNode.style.visibility="hidden";var s=document.createElement("script");s.src="nav.js";document.body.appendChild(s);})();

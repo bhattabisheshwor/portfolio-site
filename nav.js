@@ -61,10 +61,10 @@
   menu.addEventListener("click",function(e){
     var a=e.target.closest("a"); if(!a) return;
     // "Services" on the home page: just close the menu and scroll there
-    if(a.getAttribute("href")==="index.html#services" && page==="home"){ e.preventDefault(); setMenu(false); var s=document.getElementById("services"); s&&s.scrollIntoView({behavior:"smooth"}); return; }
+    if(/^(index\.html|\/)#services$/.test(a.getAttribute("href")) && page==="home"){ e.preventDefault(); setMenu(false); var s=document.getElementById("services"); s&&s.scrollIntoView({behavior:"smooth"}); return; }
     // link to the page you're already on: just close the menu
-    var cur=location.pathname.split("/").pop()||"index.html";
-    if(a.getAttribute("href")===cur){ setMenu(false); return; }
+    var norm=function(h){ return ("/"+h.replace(/^\//,"")).replace(/\/index(\.html)?$/,"/").replace(/\.html$/,""); };
+    if(norm(a.getAttribute("href"))===norm(location.pathname)){ setMenu(false); return; }
     // going to another page: leave the menu up underneath the purple transition, so nothing behind it shows through
   });
   // coming back with the browser's back button: start with the menu closed
@@ -79,9 +79,9 @@
   var prog=document.createElement("div");
   prog.className="tb-prog"; prog.setAttribute("aria-hidden","true");
   prog.innerHTML='<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle class="pg" cx="12" cy="12" r="9"/></svg>'+
-    '<span class="pl">'+label.replace(/[<>&]/g,"")+'</span><span class="pn">0%</span>';
+    '<span class="tbp-label">'+label.replace(/[<>&]/g,"")+'</span><span class="tbp-num">0%</span>';
   bar.appendChild(prog);
-  var pRing=prog.querySelector(".pg"), pNum=prog.querySelector(".pn"), lastPct=-1;
+  var pRing=prog.querySelector(".pg"), pNum=prog.querySelector(".tbp-num"), lastPct=-1;
   function onProgress(){
     var d=document.documentElement, max=d.scrollHeight-d.clientHeight;
     var pct=max>0?Math.round(Math.min(1,Math.max(0,window.scrollY/max))*100):0;

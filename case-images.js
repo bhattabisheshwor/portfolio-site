@@ -102,7 +102,7 @@
       var title=first("title");
       var h1=hero.querySelector("h1 .ln>span")||hero.querySelector("h1");
       if(title&&h1) h1.textContent=title;
-      if(title) document.title=title+" · Bisheshwor Bhatta";
+      if(title) document.title=title;
       var lead=hero.querySelector(".lead"), sum=first("summary")||first("subtitle");
       if(lead&&sum) lead.innerHTML=inline(sum);
       if(M.tags){ var kind=hero.querySelector(".pj-kind");

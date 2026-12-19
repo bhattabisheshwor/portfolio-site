@@ -874,30 +874,27 @@ img.portrait{display:block;width:100%;object-fit:cover}
 .stage{min-height:0!important;aspect-ratio:2400/1559!important;margin-right:0!important}
 .hero-img{object-fit:cover;object-position:top;border-radius:28px}
 @media (max-width:900px){.stage{width:100%!important}}
-/* ===== Projects grid (Home "Selected work" + Work page): edge to edge, small gaps, text on hover ===== */
+/* ===== Projects grid (Home "Selected work" + Work page), fjnland style =====
+   edge to edge with a 16px margin, 4px gaps, square corners; name + line appear on hover */
 #work>.wrap,body[data-page="work"] main>.wrap,body[data-page="work"] .page-head.wrap{max-width:none;padding-inline:16px}
-#work .work-grid,.list-grid{gap:4px}
-#work .card,.list-grid .card{position:relative;gap:0}
-#work .cover,.list-grid .cover{border-radius:0;aspect-ratio:1/1.03}
-#work .card:hover .cover,.list-grid .card:hover .cover{border-radius:0}
-#work .cover::after,.list-grid .cover::after{content:"";position:absolute;inset:auto 0 0 0;height:45%;z-index:1;pointer-events:none;
+:is(#work .work-grid,.list-grid){gap:4px}
+:is(#work,.list-grid) .card{position:relative;gap:0}
+:is(#work,.list-grid) .cover,
+:is(#work,.list-grid) .card:hover .cover{border-radius:0;aspect-ratio:1/1.03}
+:is(#work,.list-grid) .cover::after{content:"";position:absolute;inset:auto 0 0;height:45%;z-index:1;pointer-events:none;
   background:linear-gradient(to top,rgba(10,10,20,.55),transparent);opacity:0;transition:opacity .45s var(--ease)}
-#work .meta,.list-grid .meta{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:20px 22px;color:#fff;pointer-events:none;
+:is(#work,.list-grid) .meta{position:absolute;inset:auto 0 0;z-index:2;padding:20px 22px;color:#fff;pointer-events:none;
   opacity:0;transform:translateY(8px);transition:opacity .45s var(--ease),transform .45s var(--ease)}
-#work .meta h3,.list-grid .meta h3{font-size:clamp(17px,1.3vw,20px);font-weight:600;color:#fff;letter-spacing:-.01em}
-#work .meta p,.list-grid .meta p{color:rgba(255,255,255,.85);font-size:14px;margin-top:2px}
-#work .meta .yr,.list-grid .meta .yr{display:none}
-#work .cover .tagbar,.list-grid .cover .tagbar{opacity:0;transition:opacity .45s var(--ease)}
-#work .card:hover .meta,#work .card:focus-visible .meta,.list-grid .card:hover .meta,.list-grid .card:focus-visible .meta{opacity:1;transform:none}
-#work .card:hover .cover::after,#work .card:focus-visible .cover::after,.list-grid .card:hover .cover::after,.list-grid .card:focus-visible .cover::after,
-#work .card:hover .tagbar,.list-grid .card:hover .tagbar{opacity:1}
-#work .cover .open,.list-grid .cover .open{top:16px;bottom:auto;width:42px;height:42px;font-size:18px}
+:is(#work,.list-grid) .meta h3{font-size:clamp(17px,1.3vw,22px);font-weight:600;color:#fff;letter-spacing:-.01em}
+:is(#work,.list-grid) .meta p{color:rgba(255,255,255,.85);font-size:clamp(14px,.9vw,16px);margin-top:2px}
+:is(#work,.list-grid) .meta .yr{display:none}
+:is(#work,.list-grid) .cover .tagbar{opacity:0;transition:opacity .45s var(--ease)}
+:is(#work,.list-grid) .cover .open{top:16px;bottom:auto;width:42px;height:42px;font-size:18px}
+:is(#work,.list-grid) .card:is(:hover,:focus-visible) :is(.meta,.tagbar){opacity:1;transform:none}
+:is(#work,.list-grid) .card:is(:hover,:focus-visible) .cover::after{opacity:1}
 /* touch screens have no hover: keep the text visible */
-@media (hover:none){
-  #work .meta,.list-grid .meta{opacity:1;transform:none}
-  #work .cover::after,.list-grid .cover::after{opacity:1}
-}
+@media (hover:none){:is(#work,.list-grid) .meta{opacity:1;transform:none}:is(#work,.list-grid) .cover::after{opacity:1}}
 @media (max-width:640px){#work .work-grid .card{grid-column:span 12}}
 
-/* the scroll-progress pill in the top bar replaces the thin bar */
+/* the scroll-progress pill in the top bar (nav.js) replaces the thin bar */
 .progress{display:none}
