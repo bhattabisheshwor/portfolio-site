@@ -92,7 +92,7 @@
   window.addEventListener("scroll",onProgress,{passive:true}); window.addEventListener("resize",onProgress); onProgress();
 
   // logo dims once the hero has scrolled away; back-to-top appears further down
-  var hero=document.querySelector(".hero, .pj-hero, .page-head");
+  var hero=document.querySelector(".hero, .pj-hero, .page-head, .ct-wrap");
   function onScroll(){
     var limit=hero?hero.offsetTop+hero.offsetHeight-90:200;
     bar.classList.toggle("dim",window.scrollY>limit);

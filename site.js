@@ -189,7 +189,7 @@ if(footSlot) footSlot.outerHTML = `
   <div class="wrap">
     <div class="foot-grid">
       <div class="foot-left rv">
-        ${page!=="contact"?`<span class="eyebrow">Contact</span>
+        <span class="eyebrow">Contact</span>
         <h2>Got an idea? Let's make it real.</h2>
         <div class="cta-row">
           <button class="btn copy-email mag" type="button" data-copy-email aria-live="polite">
@@ -197,7 +197,7 @@ if(footSlot) footSlot.outerHTML = `
             <span class="ce-label">Copy email</span>
           </button>
           <a class="btn ghost mag" href="contact.html">Start a project ${arrow("→")}</a>
-        </div>`:""}
+        </div>
         <div class="find2"><span class="eyebrow">Find me on</span>
           <div class="find-links">${SOCIALS.map(([n,u])=>`<a href="${u}" target="_blank" rel="noopener">${n} <span aria-hidden="true">↗</span></a>`).join("")}</div>
         </div>
